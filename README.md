@@ -1,2 +1,2 @@
-# FastAPI-S3-Image-Manager-
+# FastAPI-S3-Image-Manager
 Demonstrate comprehensive cloud deployment.
