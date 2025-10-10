@@ -1,0 +1,51 @@
+name:   Deploy FastAPI S3 Image Manager to EC2
+
+on:
+  push:
+    branches:
+      - main  # Deploys automatically when you push to main
+
+jobs:
+  deploy:
+    runs-on: self-hosted  # This ensures your EC2 instance handles the deployment
+
+    steps:
+      - name: Checkout latest code
+        uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        run: |
+          echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+
+      - name: Build Docker image
+        run: |
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/fastapi-s3-app:latest .
+
+      - name: Push Docker image to Docker Hub
+        run: |
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/fastapi-s3-app:latest
+
+      - name: Stop and remove old container (if exists)
+        run: |
+          docker ps -q --filter "name=fastapi-s3-app" | grep -q . && docker stop fastapi-s3-app && docker rm fastapi-s3-app || echo "No container to remove"
+
+      - name: Pull latest Docker image
+        run: |
+          docker pull ${{ secrets.DOCKERHUB_USERNAME }}/fastapi-s3-app:latest
+
+      - name: Run updated FastAPI container
+        run: |
+          docker run -d \
+            --name fastapi-s3-app \
+            -p 8000:8000 \
+            -e AWS_ACCESS_KEY_ID="${{ secrets.AWS_ACCESS_KEY_ID }}" \
+            -e AWS_SECRET_ACCESS_KEY="${{ secrets.AWS_SECRET_ACCESS_KEY }}" \
+            -e AWS_REGION="${{ secrets.AWS_REGION }}" \
+            -e S3_BUCKET_NAME="${{ secrets.S3_BUCKET_NAME }}" \
+            --restart unless-stopped \
+            ${{ secrets.DOCKERHUB_USERNAME }}/fastapi-s3-app:latest
+
+      - name: ✅ Health check
+        run: |
+          sleep 5
+          curl -f http://localhost:8000/health || (echo "App failed health check!" && exit 1)
