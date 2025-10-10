@@ -6,7 +6,7 @@ import os
 from typing import List
 import uuid
 
-app = FastAPI(title="S3 Image Manager -Complete deployment using AWS")
+app = FastAPI(title="S3 Image Manager - Complete deployment using AWS")
 
 # AWS S3 Configuration
 s3_client = boto3.client(
