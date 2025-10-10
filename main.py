@@ -20,7 +20,7 @@ BUCKET_NAME = os.getenv('S3_BUCKET_NAME')
 
 @app.get("/")
 def read_root():
-    return {"message": "FastAPI S3 Image Manager API", "status": "running"}
+    return {"message": "Welcome To FastAPI S3 Image Manager API", "status": "running"}
 
 @app.get("/health")
 def health_check():
