@@ -2,11 +2,11 @@
 
 ## Project Overview
 
-This project is a lightweight FastAPI application built to demonstrate end-to-end cloud deployment using AWS EC2, S3, and Docker.
+This project demonstrates end-to-end cloud deployment using AWS EC2, S3, and Docker. The focus was on showcasing a complete CI/CD workflow while staying within the AWS Free Tier limits.
 
-The main objective was to showcase complete CI/CD integration and deployment workflow while working within the AWS Free Tier limits. Since larger projects typically produced Docker images exceeding 2 GB in size, this project was intentionally kept minimal — focusing on functionality and deployment efficiency.
+To keep the deployment efficient, the project was intentionally minimal, producing a lightweight Docker image (~300 MB) instead of larger, resource-heavy images.
 
-This project effectively validates my ability to design and deploy containerized cloud applications with CI/CD automation through dependency optimization and image minimization, resulting in a lightweight Docker image of approximately 300 MB and demonstrating strong skills in cloud deployment, container optimization, and continuous delivery.
+It highlights my ability to design and deploy containerized applications with CI/CD automation, dependency optimization, and container efficiency, emphasizing practical skills in cloud deployment, container optimization, and continuous delivery.
 
 ---
 
